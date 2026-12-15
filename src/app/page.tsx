@@ -2,14 +2,15 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Environment, Float, OrbitControls, Stars, Text } from "@react-three/drei";
-import { Suspense, useState } from "react";
-import { ArrowDown, ArrowUpRight, Compass, Move3D, Sparkles } from "lucide-react";
+import { Suspense } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Move3D } from "lucide-react";
 
 const collections = [
-  { id: "01", name: "Space & Beyond", category: "ASTRONOMY", description: "Travel through distant worlds, stellar nurseries and the mysteries of our universe.", color: "#e8a86c", className: "space" },
-  { id: "02", name: "Ancient Worlds", category: "HISTORY", description: "Explore the ideas, inventions and monuments that shaped human civilization.", color: "#c98a5d", className: "ancient" },
-  { id: "03", name: "Art & Imagination", category: "CREATIVITY", description: "Discover how artists transform observation and emotion into visual worlds.", color: "#83b8a8", className: "art" },
-  { id: "04", name: "Future Technology", category: "INNOVATION", description: "Meet the ideas shaping tomorrow, from intelligent machines to new computing.", color: "#80b8e8", className: "future" }
+  { id: "01", slug: "cosmic-frontier", name: "Space & Beyond", category: "ASTRONOMY", description: "Travel through distant worlds, stellar nurseries and the mysteries of our universe.", color: "#e8a86c", className: "space" },
+  { id: "02", slug: "ancient-civilizations", name: "Ancient Worlds", category: "HISTORY", description: "Explore the ideas, inventions and monuments that shaped human civilization.", color: "#c98a5d", className: "ancient" },
+  { id: "03", slug: "art-and-imagination", name: "Art & Imagination", category: "CREATIVITY", description: "Discover how artists transform observation and emotion into visual worlds.", color: "#83b8a8", className: "art" },
+  { id: "04", slug: "future-of-technology", name: "Future Technology", category: "INNOVATION", description: "Meet the ideas shaping tomorrow, from intelligent machines to new computing.", color: "#80b8e8", className: "future" }
 ];
 
 function Sculpture({ position, color, kind }: { position: [number, number, number]; color: string; kind: number }) {
@@ -47,7 +48,6 @@ function MuseumWorld() {
 
 export default function Home() {
   const [entered, setEntered] = useState(false);
-  const [active, setActive] = useState("01");
   return <main>
     <header className="header">
       <a className="brand" href="#"><span className="brand-mark">D</span><span>DIGITAL<span className="muted">MUSEUM</span></span></a>
@@ -89,11 +89,10 @@ export default function Home() {
 
     <section className="collections section-wrap" id="collections">
       <div className="section-heading"><div><p className="eyebrow">02 / THE COLLECTIONS</p><h2>Four worlds.<br/><em>One universe.</em></h2></div><p>Every doorway leads somewhere<br/>worth discovering.</p></div>
-      <div className="collection-grid">{collections.map((item)=> <button key={item.id} className={`collection-card ${item.className} ${active===item.id?"selected":""}`} onClick={()=>setActive(item.id)}>
+      <div className="collection-grid">{collections.map((item)=> <Link key={item.id} href={`/exhibitions/${item.slug}`} className={`collection-card ${item.className}`}>
         <div className="card-visual"><span className="card-number">{item.id}</span><div className="card-orb"><span/></div><span className="card-category">{item.category}</span></div>
         <div className="card-info"><div><h3>{item.name}</h3><p>{item.description}</p></div><ArrowUpRight className="card-arrow" size={20}/></div>
-      </button>)}</div>
-      <div className="collection-detail"><span className="eyebrow">SELECTED COLLECTION / {active}</span><p>{collections.find(x=>x.id===active)?.description}</p><span className="detail-hint"><Sparkles size={14}/> More exhibition stories coming soon</span></div>
+      </Link>)}</div>
     </section>
 
     <section className="closing"><p className="eyebrow">CURIOSITY HAS NO FINISH LINE</p><h2>Keep looking<br/><em>closer.</em></h2><a className="button-primary" href="#about">RETURN TO THE BEGINNING <ArrowUpRight size={16}/></a></section>
